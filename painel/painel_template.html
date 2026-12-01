@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de arboviroses: dengue, chikungunya e zika</title>
+<style>
+:root{--bg:#f4f6f7;--pn:#fff;--ink:#13202a;--mut:#58697a;--ln:#d3dce2;--tst:#e8eff3;--cp:#8795a1;--up:#c2410c;--dn:#1f6fb5;--m0:#7d8a95;--m1:#a8731a;--m2:#1f6fb5;--m3:#0e8a86;--m4:#b0306b;--ok:#0e6f6b}
+@media(prefers-color-scheme:dark){:root{--bg:#0e161c;--pn:#16212a;--ink:#e6edf1;--mut:#93a4b1;--ln:#2b3a46;--tst:#1b2832;--cp:#6f8190;--up:#f08a52;--dn:#6fb1ec;--m0:#8d9aa5;--m1:#d9a441;--m2:#6fb1ec;--m3:#46c2bd;--m4:#e47aa8;--ok:#46c2bd}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:22px 24px 4px;max-width:1240px;margin:auto}
+h1{font-size:1.45rem;margin:0 0 4px;font-weight:650}
+header p{margin:0;color:var(--mut);max-width:72ch}
+.app{max-width:1240px;margin:auto;padding:16px 24px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px}
+aside{display:flex;flex-direction:column;gap:18px;align-self:start}
+fieldset{border:0;margin:0;padding:0}
+legend,label.t{font-weight:600;font-size:.85rem;margin-bottom:6px;display:block;padding:0}
+select{width:100%;padding:8px;border:1px solid var(--ln);border-radius:6px;background:var(--pn);color:var(--ink);font:inherit}
+.seg{display:flex;gap:6px}
+.seg label{flex:1;text-align:center;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:7px 0;border:1px solid var(--ln);border-radius:6px;background:var(--pn);cursor:pointer}
+.seg input:checked+span{background:var(--ok);border-color:var(--ok);color:var(--pn);font-weight:600}
+.seg input:focus-visible+span,select:focus-visible,.ck input:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.ck{display:flex;align-items:center;gap:8px;margin:5px 0;cursor:pointer}
+.sw{width:18px;height:0;border-top:3px solid;flex:none}
+main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:14px 16px}
+.pn h2{font-size:1rem;margin:0 0 2px}
+.cap{color:var(--mut);font-size:.82rem;margin:0 0 8px;max-width:95ch}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.kp b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+.kp span{color:var(--mut);font-size:.8rem}
+.cw{position:relative}
+svg{width:100%;height:auto;display:block;touch-action:pan-y}
+svg text{fill:var(--mut);font-size:11px}
+.tip{position:absolute;pointer-events:none;background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:6px 9px;font-size:.8rem;display:none;white-space:nowrap;z-index:2}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.88rem}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--ln)}
+th:first-child,td:first-child{text-align:left}
+.best{font-weight:700;color:var(--ok)}
+.warn{background:var(--tst);border-left:3px solid var(--m1);padding:8px 12px;border-radius:4px;font-size:.88rem}
+@media(max-width:820px){.app{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Arboviroses em cinco municípios brasileiros</h1>
+<p>Casos semanais estimados de dengue, chikungunya e zika (InfoDengue, 2010–2024), pontos de mudança, clima, previsões de 1 a 4 semanas e semanas atípicas. Mostra associações, não causas.</p>
+</header>
+<div class="app">
+<aside>
+<div><label class="t" for="m">Município</label><select id="m"></select></div>
+<div><label class="t" for="d">Doença</label><select id="d"></select></div>
+<fieldset><legend>Previsão: semanas à frente</legend><div class="seg" id="hs"></div></fieldset>
+<fieldset><legend>Modelos de previsão</legend><div id="ms"></div></fieldset>
+<fieldset><legend>Camadas do gráfico</legend><div id="ls"></div></fieldset>
+</aside>
+<main>
+<div id="aviso"></div>
+<div class="pn kp" id="kp"></div>
+<div class="pn"><h2 id="t1"></h2><p class="cap" id="c1"></p><div class="cw" id="w1"></div></div>
+<div class="pn"><h2>Temperatura e umidade médias</h2><p class="cap">Temperatura (eixo esquerdo) e umidade (eixo direito) semanais. Lacunas do clima foram preenchidas pela média da mesma semana do ano; o clima do InfoDengue não foi validado com o INMET e não inclui precipitação.</p><div class="cw" id="w2"></div></div>
+<div class="pn"><h2 id="t3"></h2><p class="cap" id="c3"></p><div id="tb"></div></div>
+<div class="pn"><h2>Semanas atípicas</h2><p class="cap">Semanas em que o erro da previsão a 1 semana do SARIMAX (sem clima) ficou além de 3 desvios robustos. São candidatas à revisão pela vigilância, não surtos confirmados: várias caem na virada do ano, quando pode haver efeito de notificação.</p><div id="at"></div></div>
+</main>
+</div>
+<script>
+const D=__DATA__,$=id=>document.getElementById(id);
+const MN={Brasilia_DF:'Brasília (DF)',Manaus_AM:'Manaus (AM)',Porto_Alegre_RS:'Porto Alegre (RS)',Recife_PE:'Recife (PE)',Sao_Paulo_SP:'São Paulo (SP)'};
+const DN={dengue:'Dengue',chikungunya:'Chikungunya',zika:'Zika'};
+const MD={ingenuo:['Ingênuo (base)','--m0',''],sazonal_ingenuo:['Sazonal ingênuo (base)','--m1','5 4'],SARIMAX_sazonal:['SARIMAX','--m2',''],SARIMAX_clima:['SARIMAX com clima','--m3',''],XGBoost_delta_clima:['XGBoost delta com clima','--m4','']};
+const S={m:'Sao_Paulo_SP',d:'dengue',h:4,mods:new Set(['ingenuo','SARIMAX_sazonal','XGBoost_delta_clima']),cp:true,at:true,fc:true,log:false};
+const NF=new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}),N0=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}),N2=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dat=(r,i)=>new Date(Date.parse(r.start)+i*6048e5);
+const fd=(r,i)=>dat(r,i).toLocaleDateString('pt-BR',{timeZone:'UTC',day:'2-digit',month:'short',year:'numeric'});
+
+$('m').innerHTML=Object.keys(MN).map(k=>`<option value="${k}"${k==S.m?' selected':''}>${MN[k]}</option>`).join('');
+$('d').innerHTML=Object.keys(DN).map(k=>`<option value="${k}">${DN[k]}</option>`).join('');
+$('hs').innerHTML=[1,2,3,4].map(h=>`<label><input type="radio" name="h" value="${h}"${h==S.h?' checked':''}><span>${h}</span></label>`).join('');
+$('ms').innerHTML=Object.entries(MD).map(([k,v])=>`<label class="ck"><input type="checkbox" data-m="${k}"${S.mods.has(k)?' checked':''}><i class="sw" style="border-color:var(${v[1]});border-top-style:${v[2]?'dashed':'solid'}"></i>${v[0]}</label>`).join('');
+$('ls').innerHTML=[['cp','Pontos de mudança'],['at','Semanas atípicas'],['fc','Previsões'],['log','Escala logarítmica']].map(([k,l])=>`<label class="ck"><input type="checkbox" data-l="${k}"${S[k]?' checked':''}>${l}</label>`).join('');
+$('m').onchange=e=>{S.m=e.target.value;draw()};
+$('d').onchange=e=>{S.d=e.target.value;draw()};
+document.querySelectorAll('[name=h]').forEach(x=>x.onchange=()=>{S.h=+x.value;draw()});
+document.querySelectorAll('[data-m]').forEach(x=>x.onchange=()=>{x.checked?S.mods.add(x.dataset.m):S.mods.delete(x.dataset.m);draw()});
+document.querySelectorAll('[data-l]').forEach(x=>x.onchange=()=>{S[x.dataset.l]=x.checked;draw()});
+
+function xt(r,n,x,yb){let s='';const y0=dat(r,0).getUTCFullYear();
+ for(let Y=y0+1;;Y++){const i=Math.round((Date.UTC(Y,0,1)-Date.parse(r.start))/6048e5);if(i>=n)break;
+  s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${yb}" y2="${yb+4}" stroke="var(--cp)"/>`+(Y%2==0?`<text x="${x(i)}" y="${yb+16}" text-anchor="middle">${Y}</text>`:'')}
+ return s}
+const shade=(r,n,x,T,yb)=>`<rect x="${x(r.t0)}" y="${T}" width="${x(n-1)-x(r.t0)}" height="${yb-T}" fill="var(--tst)"/>`;
+
+function chart1(r){
+ const n=r.y.length,W=900,H=330,L=50,R=12,T=10,B=24,f=S.log?Math.log1p:v=>v;
+ const fcs=S.fc?[...S.mods].map(k=>[k,r.f[k][S.h]]):[];
+ const mx=Math.max(...r.y.map(f),...fcs.flatMap(([,a])=>a.map(f)),1);
+ const x=i=>L+(W-L-R)*i/(n-1),y=v=>T+(H-T-B)*(1-f(v)/mx);
+ const path=(a,o)=>a.map((v,j)=>(j?'L':'M')+x(o+j).toFixed(1)+','+y(v).toFixed(1)).join('');
+ let g=shade(r,n,x,T,H-B)+`<text x="${x(r.t0)+6}" y="${T+13}">período de teste</text>`;
+ for(let k=0;k<=4;k++){const v=mx*k/4,yy=T+(H-T-B)*(1-k/4);
+  g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--ln)" stroke-width=".6"/><text x="${L-6}" y="${yy+4}" text-anchor="end">${NF.format(S.log?Math.expm1(v):v)}</text>`}
+ g+=xt(r,n,x,H-B);
+ if(S.cp)r.cp.forEach(i=>g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-B}" stroke="var(--cp)" stroke-dasharray="3 3"/>`);
+ g+=`<path d="${path(r.y,0)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+ fcs.forEach(([k,a])=>g+=`<path d="${path(a,r.t0)}" fill="none" style="stroke:var(${MD[k][1]})" stroke-width="1.7" stroke-dasharray="${MD[k][2]}"/>`);
+ if(S.at)r.a.forEach(a=>g+=`<circle cx="${x(a[0])}" cy="${y(a[1])}" r="4.5" style="fill:var(${a[4]=='acima_do_esperado'?'--up':'--dn'})" stroke="var(--pn)" stroke-width="1.5"/>`);
+ g+=`<line id="cur" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width=".8" style="display:none"/>`;
+ $('w1').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Série de casos semanais de ${DN[S.d]} em ${MN[S.m]}, com previsões, pontos de mudança e semanas atípicas">${g}</svg><div class="tip" id="tp"></div>`;
+ const w=$('w1'),sv=w.querySelector('svg'),tp=$('tp'),cur=$('cur');
+ sv.onpointermove=e=>{const b=sv.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*W;
+  const i=Math.max(0,Math.min(n-1,Math.round((px-L)/(W-L-R)*(n-1))));
+  cur.setAttribute('x1',x(i));cur.setAttribute('x2',x(i));cur.style.display='';
+  let h=`<b>${fd(r,i)}</b><br>Observado: ${N0.format(r.y[i])}`;
+  if(i>=r.t0)fcs.forEach(([k,a])=>h+=`<br><i class="sw" style="display:inline-block;width:12px;border-color:var(${MD[k][1]})"></i> ${MD[k][0]}: ${N0.format(a[i-r.t0])}`);
+  const q=r.a.find(z=>z[0]==i);if(q&&S.at)h+=`<br>Atípica: ${q[4]=='acima_do_esperado'?'acima':'abaixo'} do esperado (z = ${q[3]})`;
+  tp.innerHTML=h;tp.style.display='block';
+  const wb=w.getBoundingClientRect(),lf=e.clientX-wb.left;
+  tp.style.left=(lf>wb.width/2?lf-tp.offsetWidth-12:lf+12)+'px';tp.style.top='8px'};
+ sv.onpointerleave=()=>{tp.style.display='none';cur.style.display='none'};
+}
+
+function chart2(r){
+ const n=r.y.length,W=900,H=190,L=50,R=50,T=10,B=24;
+ const a0=Math.min(...r.t),a1=Math.max(...r.t),b0=Math.min(...r.u),b1=Math.max(...r.u);
+ const x=i=>L+(W-L-R)*i/(n-1),ya=v=>T+(H-T-B)*(1-(v-a0)/((a1-a0)||1)),yb=v=>T+(H-T-B)*(1-(v-b0)/((b1-b0)||1));
+ const p=(a,fy)=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+fy(v).toFixed(1)).join('');
+ let g=shade(r,n,x,T,H-B)+xt(r,n,x,H-B);
+ g+=`<text x="${L-6}" y="${T+4}" text-anchor="end">${N0.format(a1)} °C</text><text x="${L-6}" y="${H-B}" text-anchor="end">${N0.format(a0)} °C</text>`;
+ g+=`<text x="${W-R+6}" y="${T+4}">${N0.format(b1)} %</text><text x="${W-R+6}" y="${H-B}">${N0.format(b0)} %</text>`;
+ g+=`<path d="${p(r.t,ya)}" fill="none" stroke="var(--up)" stroke-width="1.4"/><path d="${p(r.u,yb)}" fill="none" stroke="var(--dn)" stroke-width="1.4"/>`;
+ g+=`<text x="${L+8}" y="${T+13}" style="fill:var(--up)">Temperatura média</text><text x="${L+130}" y="${T+13}" style="fill:var(--dn)">Umidade média</text>`;
+ $('w2').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Temperatura e umidade médias semanais em ${MN[S.m]}">${g}</svg>`;
+}
+
+function tabela(r){
+ const y=r.y.slice(r.t0),mae=k=>r.f[k][S.h].reduce((s,v,j)=>s+Math.abs(v-y[j]),0)/y.length;
+ const ks=Object.keys(MD),v=ks.map(mae),b=mae('ingenuo'),mn=Math.min(...v);
+ $('t3').textContent=`Erro das previsões a ${S.h} semana${S.h>1?'s':''} no período de teste`;
+ $('c3').textContent=`MAE em casos por semana nas ${y.length} semanas de teste (calculado sobre previsões arredondadas). Na última coluna, valores abaixo de 1 indicam erro menor que o do modelo ingênuo. Nenhum modelo domina em todas as séries.`;
+ $('tb').innerHTML=`<table><thead><tr><th>Modelo</th><th>MAE</th><th>MAE relativa ao ingênuo</th></tr></thead><tbody>`+ks.map((k,i)=>`<tr><td>${MD[k][0]}</td><td class="${v[i]==mn?'best':''}">${N0.format(v[i])}</td><td>${b?N2.format(v[i]/b):'—'}</td></tr>`).join('')+`</tbody></table>`;
+}
+
+function atipicas(r){
+ if(!r.a.length){$('at').innerHTML=`<p class="cap">${r.cls=='esparsa'?'Série esparsa: as semanas atípicas não foram calculadas, porque o desvio robusto próximo de zero gera falsos alarmes.':'Nenhuma semana atípica no período de teste.'}</p>`;return}
+ const o=[...r.a].sort((p,q)=>p[0]-q[0]);
+ $('at').innerHTML=`<table><thead><tr><th>Semana</th><th>Observado</th><th>Previsto (1 sem.)</th><th>z</th><th>Classe</th></tr></thead><tbody>`+o.map(a=>`<tr><td>${fd(r,a[0])}</td><td>${N0.format(a[1])}</td><td>${N0.format(a[2])}</td><td>${N2.format(a[3])}</td><td>${a[4]=='acima_do_esperado'?'acima do esperado':'abaixo do esperado'}</td></tr>`).join('')+`</tbody></table>`;
+}
+
+function draw(){
+ const r=D[S.d+'|'+S.m],pt=r.fs>=.3;
+ $('aviso').innerHTML=(r.cls=='esparsa'||S.d=='zika')?`<div class="warn">${r.cls=='esparsa'?'Série esparsa: muitas semanas com zero casos, então métricas relativas e semanas atípicas são pouco informativas. ':''}${S.d=='zika'?'A série de zika termina na SE 7 de 2024, e o período de teste também.':''}</div>`:'';
+ $('kp').innerHTML=[[N2.format(r.fs),'força da sazonalidade (0 a 1)'],[N2.format(r.ft),'força da tendência (0 a 1)'],[pt?'SE '+r.pico:'—',pt?'semana do pico sazonal':'pico sazonal não interpretável (sazonalidade < 0,3)'],[r.cp.length,'pontos de mudança'],[r.a.length,'semanas atípicas']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ $('t1').textContent=`${DN[S.d]} em ${MN[S.m]}: casos semanais estimados`;
+ $('c1').textContent=`Linha escura: casos observados. Faixa sombreada: período de teste, onde aparecem as previsões a ${S.h} semana${S.h>1?'s':''}. Linhas verticais tracejadas: pontos de mudança (STL + PELT); acompanham a entrada e a saída de anos epidêmicos e não indicam efeito do clima. Passe o cursor sobre o gráfico para ver os valores.`;
+ chart1(r);chart2(r);tabela(r);atipicas(r);
+}
+draw();
+</script>
+</body>
+</html>

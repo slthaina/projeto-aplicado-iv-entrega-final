@@ -1,0 +1,11 @@
+municipio,doenca,modelo,ordem
+Brasilia_DF,chikungunya,SARIMAX_sazonal,"(2, 0, 1)"
+Brasilia_DF,chikungunya,SARIMAX_clima,"(2, 0, 1)"
+Manaus_AM,chikungunya,SARIMAX_sazonal,"(1, 0, 1)"
+Manaus_AM,chikungunya,SARIMAX_clima,"(1, 0, 1)"
+Porto_Alegre_RS,chikungunya,SARIMAX_sazonal,"(0, 1, 1)"
+Porto_Alegre_RS,chikungunya,SARIMAX_clima,"(0, 1, 1)"
+Recife_PE,chikungunya,SARIMAX_sazonal,"(2, 0, 1)"
+Recife_PE,chikungunya,SARIMAX_clima,"(2, 0, 1)"
+Sao_Paulo_SP,chikungunya,SARIMAX_sazonal,"(1, 0, 1)"
+Sao_Paulo_SP,chikungunya,SARIMAX_clima,"(1, 0, 1)"
