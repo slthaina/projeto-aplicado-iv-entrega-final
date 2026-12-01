@@ -1,0 +1,16 @@
+municipio,doenca,n,forca_tendencia,forca_sazonalidade,semana_pico_sazonal,classificacao
+Brasilia_DF,chikungunya,521,0.392,0.549,13,ok
+Manaus_AM,chikungunya,521,0.494,0.243,14,ok
+Porto_Alegre_RS,chikungunya,521,0.359,0.116,9,esparsa
+Recife_PE,chikungunya,521,0.295,0.191,35,ok
+Sao_Paulo_SP,chikungunya,521,0.545,0.581,18,ok
+Brasilia_DF,dengue,782,0.743,0.663,16,ok
+Manaus_AM,dengue,782,0.347,0.233,15,ok
+Porto_Alegre_RS,dengue,782,0.713,0.585,15,ok
+Recife_PE,dengue,782,0.438,0.355,16,ok
+Sao_Paulo_SP,dengue,782,0.731,0.648,14,ok
+Brasilia_DF,zika,476,0.416,0.305,21,ok
+Manaus_AM,zika,476,0.482,0.275,10,ok
+Porto_Alegre_RS,zika,476,0.265,0.051,1,esparsa
+Recife_PE,zika,476,0.397,0.403,13,ok
+Sao_Paulo_SP,zika,476,0.615,0.354,9,ok

@@ -1,0 +1,16 @@
+municipio,doenca,transformacao_sugerida,d,D
+Brasilia_DF,chikungunya,log1p,0,0
+Brasilia_DF,dengue,"log1p, diferença (d=1)",1,0
+Brasilia_DF,zika,log1p,0,0
+Manaus_AM,chikungunya,log1p,0,0
+Manaus_AM,dengue,"log1p, diferença (d=1)",1,0
+Manaus_AM,zika,"log1p, diferença (d=1)",1,0
+Porto_Alegre_RS,chikungunya,"log1p, diferença (d=1)",1,0
+Porto_Alegre_RS,dengue,"log1p, diferença (d=1)",1,0
+Porto_Alegre_RS,zika,"log1p, diferença (d=1)",1,0
+Recife_PE,chikungunya,log1p,0,0
+Recife_PE,dengue,log1p,0,0
+Recife_PE,zika,log1p,0,0
+Sao_Paulo_SP,chikungunya,log1p,0,0
+Sao_Paulo_SP,dengue,"log1p, diferença (d=1)",1,0
+Sao_Paulo_SP,zika,"log1p, diferença (d=1)",1,0

@@ -1,0 +1,17 @@
+doenca,municipio,data_alvo,observado,previsto,z,classe
+chikungunya,Brasilia_DF,2024-09-01,1.00,4.24,-3.33,abaixo_do_esperado
+chikungunya,Sao_Paulo_SP,2023-01-01,35.00,9.10,3.24,acima_do_esperado
+dengue,Brasilia_DF,2023-12-31,9340.00,4358.80,3.85,acima_do_esperado
+dengue,Manaus_AM,2023-10-08,24.00,56.59,-3.31,abaixo_do_esperado
+dengue,Manaus_AM,2023-11-26,65.00,17.40,5.24,acima_do_esperado
+dengue,Manaus_AM,2023-12-17,246.00,105.01,3.50,acima_do_esperado
+dengue,Manaus_AM,2023-12-31,1145.00,342.20,4.96,acima_do_esperado
+dengue,Porto_Alegre_RS,2023-01-01,30.00,4.59,5.32,acima_do_esperado
+dengue,Recife_PE,2023-01-01,70.00,24.55,4.47,acima_do_esperado
+dengue,Recife_PE,2023-12-31,93.00,41.98,3.41,acima_do_esperado
+dengue,Sao_Paulo_SP,2023-01-01,640.00,172.29,9.40,acima_do_esperado
+dengue,Sao_Paulo_SP,2023-12-31,2456.00,1007.32,6.37,acima_do_esperado
+dengue,Sao_Paulo_SP,2024-01-28,14792.00,7953.39,4.41,acima_do_esperado
+zika,Manaus_AM,2023-12-31,7.00,0.19,3.77,acima_do_esperado
+zika,Recife_PE,2023-01-01,14.00,1.32,4.02,acima_do_esperado
+zika,Recife_PE,2023-05-21,0.00,4.44,-3.38,abaixo_do_esperado

@@ -1,0 +1,76 @@
+municipio,doenca,transformacao,adf_p,kpss_p,conclusao
+Brasilia_DF,chikungunya,nível,0.0003,0.0884,estacionária
+Brasilia_DF,chikungunya,log1p,0.0,0.0527,estacionária
+Brasilia_DF,chikungunya,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Brasilia_DF,chikungunya,"log1p, dif. sazonal (D=1, 52)",0.0088,0.1,estacionária
+Brasilia_DF,chikungunya,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Manaus_AM,chikungunya,nível,0.0004,0.0487,inconclusiva
+Manaus_AM,chikungunya,log1p,0.016,0.0849,estacionária
+Manaus_AM,chikungunya,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Manaus_AM,chikungunya,"log1p, dif. sazonal (D=1, 52)",0.0004,0.1,estacionária
+Manaus_AM,chikungunya,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Porto_Alegre_RS,chikungunya,nível,0.0054,0.01,inconclusiva
+Porto_Alegre_RS,chikungunya,log1p,0.0184,0.01,inconclusiva
+Porto_Alegre_RS,chikungunya,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Porto_Alegre_RS,chikungunya,"log1p, dif. sazonal (D=1, 52)",0.0008,0.0181,inconclusiva
+Porto_Alegre_RS,chikungunya,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Recife_PE,chikungunya,nível,0.0001,0.1,estacionária
+Recife_PE,chikungunya,log1p,0.0076,0.1,estacionária
+Recife_PE,chikungunya,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Recife_PE,chikungunya,"log1p, dif. sazonal (D=1, 52)",0.0075,0.1,estacionária
+Recife_PE,chikungunya,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Sao_Paulo_SP,chikungunya,nível,0.0,0.1,estacionária
+Sao_Paulo_SP,chikungunya,log1p,0.0002,0.1,estacionária
+Sao_Paulo_SP,chikungunya,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Sao_Paulo_SP,chikungunya,"log1p, dif. sazonal (D=1, 52)",0.0117,0.1,estacionária
+Sao_Paulo_SP,chikungunya,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Brasilia_DF,dengue,nível,0.0001,0.014,inconclusiva
+Brasilia_DF,dengue,log1p,0.024,0.01,inconclusiva
+Brasilia_DF,dengue,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Brasilia_DF,dengue,"log1p, dif. sazonal (D=1, 52)",0.0002,0.1,estacionária
+Brasilia_DF,dengue,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Manaus_AM,dengue,nível,0.0,0.0565,estacionária
+Manaus_AM,dengue,log1p,0.0,0.01,inconclusiva
+Manaus_AM,dengue,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Manaus_AM,dengue,"log1p, dif. sazonal (D=1, 52)",0.0001,0.1,estacionária
+Manaus_AM,dengue,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Porto_Alegre_RS,dengue,nível,0.0,0.01,inconclusiva
+Porto_Alegre_RS,dengue,log1p,0.0001,0.01,inconclusiva
+Porto_Alegre_RS,dengue,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Porto_Alegre_RS,dengue,"log1p, dif. sazonal (D=1, 52)",0.0005,0.0769,estacionária
+Porto_Alegre_RS,dengue,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Recife_PE,dengue,nível,0.0,0.1,estacionária
+Recife_PE,dengue,log1p,0.0,0.1,estacionária
+Recife_PE,dengue,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Recife_PE,dengue,"log1p, dif. sazonal (D=1, 52)",0.0015,0.1,estacionária
+Recife_PE,dengue,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Sao_Paulo_SP,dengue,nível,0.0008,0.0411,inconclusiva
+Sao_Paulo_SP,dengue,log1p,0.0,0.01,inconclusiva
+Sao_Paulo_SP,dengue,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Sao_Paulo_SP,dengue,"log1p, dif. sazonal (D=1, 52)",0.0,0.023,inconclusiva
+Sao_Paulo_SP,dengue,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Brasilia_DF,zika,nível,0.0022,0.1,estacionária
+Brasilia_DF,zika,log1p,0.0062,0.0724,estacionária
+Brasilia_DF,zika,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Brasilia_DF,zika,"log1p, dif. sazonal (D=1, 52)",0.0346,0.0303,inconclusiva
+Brasilia_DF,zika,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Manaus_AM,zika,nível,0.0204,0.0294,inconclusiva
+Manaus_AM,zika,log1p,0.0693,0.01,não estacionária
+Manaus_AM,zika,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Manaus_AM,zika,"log1p, dif. sazonal (D=1, 52)",0.0156,0.047,inconclusiva
+Manaus_AM,zika,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Porto_Alegre_RS,zika,nível,0.0006,0.01,inconclusiva
+Porto_Alegre_RS,zika,log1p,0.0001,0.01,inconclusiva
+Porto_Alegre_RS,zika,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Porto_Alegre_RS,zika,"log1p, dif. sazonal (D=1, 52)",0.0014,0.1,estacionária
+Porto_Alegre_RS,zika,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Recife_PE,zika,nível,0.0,0.1,estacionária
+Recife_PE,zika,log1p,0.0003,0.1,estacionária
+Recife_PE,zika,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Recife_PE,zika,"log1p, dif. sazonal (D=1, 52)",0.0013,0.0246,inconclusiva
+Recife_PE,zika,"log1p, d=1 e D=1",0.0,0.1,estacionária
+Sao_Paulo_SP,zika,nível,0.0002,0.01,inconclusiva
+Sao_Paulo_SP,zika,log1p,0.0711,0.01,não estacionária
+Sao_Paulo_SP,zika,"log1p, diferença (d=1)",0.0,0.1,estacionária
+Sao_Paulo_SP,zika,"log1p, dif. sazonal (D=1, 52)",0.0231,0.016,inconclusiva
+Sao_Paulo_SP,zika,"log1p, d=1 e D=1",0.0,0.1,estacionária
