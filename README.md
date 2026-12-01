@@ -10,8 +10,8 @@ Projeto Aplicado IV — Tecnologia em Ciência de Dados — 2026.2 · Autoria: T
 |---|---|
 | Notebook do projeto (texto + código + resultados) | [`PROJETO_APLICADO_IV_ETAPA4.ipynb`](./PROJETO_APLICADO_IV_ETAPA4.ipynb) |
 | Painel analítico (baixe e abra no navegador) | [`arquivos_projeto/painel/painel_arboviroses.html`](./arquivos_projeto/painel/painel_arboviroses.html) |
-| Código do pipeline | [`arquivos_projeto/`](./arquivos_projeto) |
-| Vídeo de apresentação | _adicionar link do YouTube aqui_ |
+| Código do pipeline | [ |
+| Vídeo de apresentação | |
 
 ## Problema e objetivo
 
