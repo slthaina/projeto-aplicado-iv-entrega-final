@@ -9,9 +9,9 @@ Projeto Aplicado IV — Tecnologia em Ciência de Dados — 2026.2 · Autoria: T
 | Entregável | Onde |
 |---|---|
 | Notebook do projeto (texto + código + resultados) | [`PROJETO_APLICADO_IV_ETAPA4_FINAL.ipynb`](./PROJETO_APLICADO_IV_ETAPA4_FINAL.ipynb) |
-| Painel analítico (baixe e abra no navegador) | [Abrir o painel](https://slthaina.github.io/projeto-aplicado-iv-entrega-final/painel/painel_arboviroses.html) ([código](./painel/painel_arboviroses.html)) |
+| Painel analítico (baixe e abra no navegador) | [`painel/painel_arboviroses.html`](./painel/painel_arboviroses.html) |
 | Código do pipeline | [`src/`](./src) e [`run_all.py`](./run_all.py) |
-| Vídeo de apresentação | [Assistir ao vídeo](https://slthaina.github.io/projeto-aplicado-iv-entrega-final/video/) ([MP4 no repositório](./video/Aedes_aegypti_e_arboviroses.mp4)) |
+| Vídeo de apresentação | [`video/Aedes_aegypti_e_arboviroses.mp4`](https://github.com/slthaina/projeto-aplicado-iv-entrega-final/blob/main/video/Aedes_aegypti_e_arboviroses.mp4) |
 
 ## Problema e objetivo
 
